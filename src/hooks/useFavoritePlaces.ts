@@ -175,7 +175,13 @@ function loadFavoritePlaces(): LoadedFavoritePlaces {
       if (!localStorage.getItem(FAVORITE_PLACES_LEGACY_KEY)) {
         localStorage.setItem(FAVORITE_PLACES_LEGACY_KEY, rawPlaces)
       }
-      return { hadStoredPlaces: true, places }
+      const repaired = places.map((place) => {
+        if (place.emoji !== '??') return place
+        const starter = initialFavoritePlaces.find(({ id }) => id === place.id)
+        return starter ? { ...place, emoji: starter.emoji } : place
+      })
+      if (repaired.some((place, index) => place !== places[index])) storeFavoritePlaces(repaired)
+      return { hadStoredPlaces: true, places: repaired }
     }
   } catch {
     // Fall back to the bundled starter places.
