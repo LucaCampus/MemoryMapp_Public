@@ -1,37 +1,37 @@
-﻿# MemoryMapp
+# MemoryMapp
 
-MemoryMapp is an interactive map for photo and video memories, with zoom-based clustering and local storage. Built with React, TypeScript, MapLibre GL, and IndexedDB.
+MemoryMapp is an interactive map for photo and video memories, with zoom-based
+clustering and local storage. Built with React, TypeScript, MapLibre GL, and IndexedDB.
 
-MemoryMapp organizza foto e video in una mappa interattiva dei ricordi. Questa edizione
-portfolio riprende schermate, componenti, stili e animazioni dell’app originale.
-I due profili sono fittizi. La mappa parte con quattro ricordi inventati e immagini
-generate per la demo.
+This portfolio edition preserves the screens, components, styles, and animations
+of the original app. It includes two fictional profiles and four sample memories
+with generated images.
 
-## Avvio
+## Getting started
 
-Richiede Node.js 22.12+ e npm 10+.
+Requires Node.js 22.12 or later and npm 10 or later.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Scegli un profilo, esplora le pile di ricordi, oppure usa **Aggiungi** per importare
-una foto e posizionarla sulla mappa. I file e le modifiche sono salvati in
-IndexedDB, nel browser che stai usando.
+Choose a profile and explore the photo stacks, or select **Aggiungi** (Add) to
+import a photo and place it on the map. Files and edits are saved in IndexedDB
+in your browser.
 
-## Come funziona
+## How it works
 
-- React e TypeScript gestiscono l’interfaccia originale. MapLibre GL visualizza
-  la cartografia pubblica CARTO Positron basata su OpenStreetMap.
-- Il raggruppamento cambia con lo zoom. Una griglia spaziale riduce i confronti
-  tra punti e una struttura union-find riunisce i ricordi vicini.
-- L’importazione può leggere le coordinate dai metadati fotografici. Puoi anche
-  assegnare una posizione manualmente. La ricerca di luoghi interroga Nominatim.
-- La build è statica. Cloud, posizione condivisa, eventi, appuntamenti e
-  notifiche sono disattivati nella demo.
+- React and TypeScript power the interface. MapLibre GL renders the CARTO
+  Positron basemap, which uses OpenStreetMap data.
+- Clusters change as you zoom. A spatial grid limits distance comparisons, and
+  a union-find data structure groups nearby memories.
+- The importer can read coordinates from photo metadata. You can also place a
+  memory manually. Place search uses Nominatim.
+- The demo builds as a static site. Cloud sync, location sharing, events,
+  date planning, and notifications are disabled in this edition.
 
-## Build e pubblicazione
+## Build and deploy
 
 ```sh
 npm test
@@ -39,6 +39,5 @@ npm run build
 npm run preview
 ```
 
-Pubblica **dist/** su un hosting statico. Per la repo portfolio usa una cronologia
-Git nuova a partire da questa cartella. Foto, profili e luoghi della demo sono
-inclusi nel codice e negli asset pubblici.
+Deploy the contents of `dist/` to a static hosting service. The sample photos,
+profiles, and places are bundled with the demo.
