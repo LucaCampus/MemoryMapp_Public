@@ -29,7 +29,6 @@ export function StartupScreen({
       <div className="startup-ambient startup-ambient-two" />
 
       <header className="startup-brand">
-        <span className="startup-kicker">L'App della mia Polpetta</span>
         <h1>{mapName}</h1>
       </header>
 
