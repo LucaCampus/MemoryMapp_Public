@@ -1,5 +1,7 @@
 ﻿# MemoryMapp
 
+MemoryMapp is an interactive map for photo and video memories, with zoom-based clustering and local storage. Built with React, TypeScript, MapLibre GL, and IndexedDB.
+
 MemoryMapp organizza foto e video in una mappa interattiva dei ricordi. Questa edizione
 portfolio riprende schermate, componenti, stili e animazioni dell’app originale.
 I due profili sono fittizi. La mappa parte con quattro ricordi inventati e immagini
