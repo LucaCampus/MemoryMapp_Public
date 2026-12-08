@@ -1,0 +1,164 @@
+.date-planner { --date-ink: var(--ink); --date-muted: var(--muted); --date-accent: var(--accent-strong); position: fixed; inset: 0; z-index: 30; overflow-y: auto; background: var(--paper); color: var(--date-ink); font-family: inherit; overscroll-behavior: contain; }
+.date-planner *, .dates-dialog * { box-sizing: border-box; }
+.date-planner button, .dates-dialog button { font-family: inherit; cursor: pointer; }
+.date-planner button:disabled, .dates-dialog button:disabled { opacity: .5; cursor: wait; }
+.date-planner button:focus-visible, .dates-dialog button:focus-visible, .dates-dialog input:focus-visible, .dates-dialog textarea:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 4px; }
+.dates-header { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: max(24px, env(safe-area-inset-top)) 5vw 22px; border-bottom: 1px solid var(--border); }
+.dates-back { background: none; border: 0; padding: 8px 0; color: inherit; font-size: 14px; }
+.dates-wordmark { font-size: 14px; letter-spacing: .02em; }.dates-wordmark i { color: var(--accent); padding: 0 12px; font-style: normal; }.dates-person { color: var(--date-muted); font-size: 13px; }
+.dates-body { max-width: 1120px; padding: 0 32px 110px; margin: auto; }
+.dates-body { touch-action: pan-y; }
+.dates-intro { position: relative; padding: 62px 0 36px; }.dates-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .2em; color: var(--muted); }
+.dates-intro h1 { font-family: inherit; font-size: clamp(46px, 7vw, 80px); line-height: 1.1; font-weight: 400; letter-spacing: -.045em; margin: 16px 0 22px; }.dates-intro em, .dates-reveal-intro em { color: var(--date-accent); font-weight: 400; }
+.dates-intro > p:last-of-type { color: var(--date-muted); font-size: 16px; line-height: 1.7; }.dates-doodle { position: absolute; right: 9%; top: 28px; font: 200px system-ui, sans-serif; color: var(--accent); transform: rotate(12deg); }
+.dates-tabs { display: flex; gap: 30px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }.dates-tabs button { padding: 16px 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--date-muted); font-size: 14px; }.dates-tabs button[aria-current] { border-color: var(--date-accent); color: var(--date-ink); font-weight: 600; }.dates-tabs span { color: var(--date-accent); }
+.dates-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: 20px 0 28px; }.dates-section-heading h2 { font: 400 25px system-ui, sans-serif; margin: 0 0 8px; }.dates-section-heading p { color: var(--date-muted); font-size: 13px; margin: 0; line-height: 1.6; }
+.dates-primary, .dates-secondary { border: 1px solid var(--accent-strong); border-radius: 30px; padding: 13px 22px; font-size: 14px; line-height: 1.4; font-weight: 600; }.dates-primary { background: var(--accent-strong); color: white; }.dates-secondary { background: transparent; color: var(--accent-strong); }.dates-primary:hover { background: var(--accent-deep); }.dates-text-button { background: none; border: 0; color: var(--muted); font-size: 13px; padding: 10px; text-decoration: underline; text-underline-offset: 4px; }
+.dates-empty { text-align: center; padding: 48px 20px 60px; border: 1px dashed var(--border); border-radius: 18px; background: var(--paper); }.dates-empty > span { color: var(--accent-strong); font-size: 46px; }.dates-empty h3 { font: 400 28px system-ui, sans-serif; }.dates-empty p { color: var(--date-muted); line-height: 1.6; max-width: 420px; margin: 0 auto 28px; font-size: 14px; }
+.dates-library-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }.dates-library-card { border-radius: 15px; background: var(--paper-strong); border: 2px solid transparent; box-shadow: 0 5px 20px rgba(41, 35, 42, .08); overflow: hidden; padding-bottom: 10px; }.dates-library-card.is-selected { border-color: var(--accent-strong); }.dates-select-card { width: 100%; position: relative; display: block; text-align: left; border: 0; background: transparent; color: inherit; padding: 0; }.dates-select-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }.dates-select-card h3 { font: 400 23px system-ui, sans-serif; padding: 0 18px; margin: 18px 0 10px; }.dates-checkbox { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--paper); color: var(--accent-strong); }.dates-library-card > p { margin: 0 18px 8px; font-size: 12px; color: var(--date-muted); }.dates-library-card > button { margin-left: 8px; }
+.dates-compose-bar { position: sticky; bottom: 16px; padding: 16px 22px; margin-top: 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid var(--border); border-radius: 18px; background: var(--paper); box-shadow: 0 8px 45px rgba(41, 35, 42, .08); font-size: 14px; }
+.dates-proposals { display: grid; gap: 16px; }.dates-proposal { text-align: left; display: flex; gap: 28px; align-items: center; color: inherit; background: var(--paper-strong); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }.dates-proposal h3 { font: 400 25px system-ui, sans-serif; margin: 10px 0; }.dates-proposal p { font-size: 13px; color: var(--date-muted); margin: 0; line-height: 1.5; }.dates-status { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }.dates-status.is-confirmed { color: var(--sage); }.dates-arrow { margin-left: auto; font-size: 25px; color: var(--muted); }.dates-mini-cards { width: 70px; height: 88px; background: var(--paper-soft); border: 1px solid var(--border); border-radius: 9px; display: grid; place-items: center;   flex-shrink: 0; }.dates-mini-cards img { width: 54px; height: 54px; border-radius: 12px; }
+.dates-proposal-row { position: relative; overflow: hidden; border-radius: 16px; }
+.dates-proposal-card { position: relative; z-index: 1; width: 100%; transition: transform 180ms ease; touch-action: pan-y; }
+.dates-proposal-row.is-open .dates-proposal-card { transform: translateX(-88px); }
+.dates-proposal-delete { position: absolute; inset: 0 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 88px; border: 0; border-radius: 0 16px 16px 0; background: #cf326d; color: white; font-size: 12px; font-weight: 700; }
+.dates-proposal-delete:focus-visible, .dates-delete-button:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: -3px; }
+.dates-delete-button { border: 0; border-radius: 30px; padding: 13px 22px; background: #cf326d; color: white; font-size: 14px; font-weight: 700; }
+.dates-alert { border: 1px solid var(--border); color: var(--ink); background: var(--paper-soft); padding: 14px 18px; border-radius: 10px; margin: 12px 0; font-size: 14px; line-height: 1.5; }.dates-alert button { border: 0; background: transparent; text-decoration: underline; color: inherit; margin-left: 8px; }.dates-notice { color: var(--sage); background: var(--paper-soft); border-radius: 10px; padding: 12px 16px; font-size: 13px; }.dates-muted { font-size: 12px; color: var(--muted); }
+.dates-reveal { position: fixed; inset: 0; z-index: 40; overflow-y: auto; background: var(--paper); padding: max(20px, env(safe-area-inset-top)) 5vw max(48px, env(safe-area-inset-bottom)); overscroll-behavior: contain; }.dates-reveal-header { display: flex; justify-content: space-between; align-items: center; gap: 14px; }.dates-reveal-intro { text-align: center; margin: 48px auto 40px; }.dates-reveal-intro h2 { font: 400 clamp(32px, 5vw, 56px)/1.15 system-ui, sans-serif; margin: 18px 0; letter-spacing: -.025em; }.dates-reveal-intro > p:last-child { color: var(--date-muted); font-size: 14px; }
+.dates-deck { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; max-width: 1100px; margin: auto; padding: 15px 0 50px; }.dates-flashcard { width: min(270px, 80vw); height: 380px; perspective: 1200px; }.dates-flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.7,.2,1); }.dates-flip.is-flipped { transform: rotateY(180deg); }.dates-card-back, .dates-card-front { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(41, 35, 42, .08); }.dates-card-back { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--paper-soft); border: 1px solid var(--border); color: var(--muted); outline: 1px solid var(--border); }.dates-card-back img { width: 140px; border-radius: 28px; margin-bottom: 24px; }.dates-card-back > span:not(.dates-card-number) { font: italic 20px system-ui, sans-serif; }.dates-card-back small { margin-top: 18px; font-size: 10px; letter-spacing: .08em; }.dates-card-number { position: absolute; top: 14px; left: 14px; font: italic 15px system-ui, sans-serif; }.dates-card-front { transform: rotateY(180deg); background: var(--paper); border: 1px solid var(--border); }.dates-card-front > img { width: 100%; height: 66%; object-fit: cover; }.dates-card-front > div { padding: 14px 16px; }.dates-card-front h3 { margin: 0 0 12px; font: 400 23px system-ui, sans-serif; }.dates-card-front button { font-size: 12px; padding: 9px 16px; }
+.dates-expanded { max-width: 1000px; margin: 26px auto 0; border-radius: 20px; overflow: hidden; background: var(--paper); box-shadow: 0 20px 70px rgba(41, 35, 42, .08); }.dates-expanded-photo { position: relative; height: clamp(230px, 40vh, 430px); }.dates-expanded-photo > img { height: 100%; width: 100%; object-fit: cover; }.dates-expanded-photo > div { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 30px 40px; background: linear-gradient(transparent 15%, rgba(41, 35, 42, .7)); color: white; }.dates-expanded-photo .dates-eyebrow { color: white; }.dates-expanded-photo h2 { margin: 5px 0; font: 400 clamp(30px, 5vw, 54px) system-ui, sans-serif; }.dates-expanded-content { padding: 30px 40px 40px; }.dates-facts { display: flex; flex-wrap: wrap; gap: 10px 30px; font-size: 13px; color: var(--muted); padding-bottom: 24px; border-bottom: 1px solid var(--border); }.dates-expanded-content > h3 { font: 400 25px system-ui, sans-serif; margin-top: 28px; }.dates-itinerary { white-space: pre-wrap; line-height: 1.8; color: var(--ink); font-size: 15px; }.dates-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }.dates-schedule { border-top: 1px solid var(--border); padding-top: 26px; margin-top: 30px; }.dates-schedule h3 { font: 400 28px/1.3 system-ui, sans-serif; margin: 10px 0; }.dates-schedule > p:not(.dates-eyebrow) { color: var(--muted); font-size: 13px; line-height: 1.6; }.dates-confirmed { background: var(--paper-soft); color: var(--sage); padding: 20px; border-radius: 12px; margin-top: 20px; }.dates-time-form { margin-top: 24px; background: var(--paper-soft); padding: 24px; border-radius: 12px; }
+.dates-dialog { --date-accent: var(--accent-strong); width: min(550px, calc(100% - 28px)); max-height: 90dvh; padding: 28px; color: var(--ink); background: var(--paper); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 24px 90px rgba(41, 35, 42, .35); overflow: auto; font-family: inherit; }.dates-dialog::backdrop { background: rgba(41, 35, 42, .35); backdrop-filter: blur(5px); }.dates-dialog header { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }.dates-dialog h2 { font: 400 30px system-ui, sans-serif; margin: 0 0 20px; }.dates-dialog p { line-height: 1.6; font-size: 14px; }.dates-dialog header button { font-size: 26px; }.dates-field { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600; margin: 18px 0; }.dates-field input, .dates-field textarea { background: var(--paper); border: 1px solid var(--border); color: var(--ink); border-radius: 9px; padding: 12px; font: system-ui, sans-serif; width: 100%; min-width: 0; }.dates-field textarea { resize: vertical; }.dates-photo-upload { display: flex; flex-direction: column; gap: 10px; text-align: center; padding: 15px; border: 1px dashed var(--border); border-radius: 12px; font-size: 13px; }.dates-photo-upload img { width: 100%; max-height: 180px; object-fit: cover; border-radius: 6px; }.dates-photo-upload input { width: 100%; font-size: 12px; }.dates-photo-upload small { color: var(--muted); }.dates-delete-confirm { margin-top: 20px; padding: 14px; background: var(--paper-soft); border-radius: 12px; }
+@media (max-width: 650px) {
+  .dates-header { padding-left: 20px; padding-right: 20px; }.dates-wordmark { font-size: 12px; }.dates-wordmark i { padding: 0 4px; }.dates-person { display: none; }.dates-body { padding: 0 20px 100px; }.dates-intro { padding-top: 42px; }.dates-intro > p:last-of-type { font-size: 14px; }.dates-doodle { font-size: 110px; top: 60px; right: 0; opacity: .5; }.dates-tabs { gap: 20px; }.dates-tabs button { font-size: 12px; }.dates-section-heading { align-items: flex-start; flex-direction: column; }.dates-section-heading h2 { font-size: 23px; }.dates-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }.dates-select-card h3 { font-size: 19px; padding: 0 12px; }.dates-library-card > p { margin-left: 12px; margin-right: 12px; }.dates-compose-bar { padding: 12px; font-size: 12px; }.dates-compose-bar button { padding: 12px; font-size: 12px; }.dates-proposal { padding: 18px; gap: 18px; }.dates-proposal h3 { font-size: 21px; }.dates-mini-cards { width: 53px; height: 72px; }.dates-mini-cards img { width: 43px; height: 43px; }.dates-deck { gap: 30px; }.dates-flashcard { width: min(290px, 82vw); height: 400px; }.dates-reveal { padding-left: 18px; padding-right: 18px; }.dates-reveal-header > span { display: none; }.dates-reveal-intro { margin-top: 30px; }.dates-expanded-content { padding: 24px 20px; }.dates-expanded-photo > div { padding: 22px; }.dates-schedule h3 { font-size: 24px; }.dates-dialog { padding: 22px; }.dates-dialog h2 { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .dates-flip { transition: none; }.dates-flashcard { rotate: none !important; } }
+.dates-alert-settings { margin: -12px 0 26px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+@media (max-width: 900px) { .mobile-panel-controls.has-dates { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+
+/* Shared app palette, restrained spacing and simple typography. */
+.dates-body { max-width: 960px; }
+.dates-intro { padding: 32px 0 20px; }
+.dates-intro h1 { font-size: clamp(28px, 5vw, 36px); font-weight: 600; letter-spacing: -.035em; margin: 0; }
+.dates-tabs { gap: 28px; margin-bottom: 16px; }
+.dates-tabs button { min-height: 44px; font-size: 14px; }
+.dates-primary, .dates-secondary { border-radius: 12px; min-height: 44px; padding: 11px 18px; }
+.dates-secondary { border-color: var(--border); color: var(--ink); background: var(--paper-strong); }
+.dates-text-button { color: var(--accent-deep); min-height: 44px; text-decoration: none; }
+.dates-empty { border-style: solid; background: var(--paper-strong); padding: 48px 20px; }
+.dates-empty h3 { font-size: 18px; font-weight: 500; margin: 0 0 20px; }
+.dates-empty p { margin-bottom: 0; }
+.dates-alert-settings { margin: 0 0 24px; color: var(--muted); font-size: 12px; }
+.dates-alert-settings summary { cursor: pointer; width: fit-content; padding: 8px 0; }
+.dates-alert-settings p { margin: 6px 0; }
+.dates-section-heading { margin: 20px 0; }
+.dates-section-heading p { margin: 0; }
+.dates-select-card h3, .dates-proposal h3, .dates-card-front h3 { font-size: 18px; font-weight: 600; }
+.dates-proposal { padding: 20px; gap: 20px; }
+.dates-status { letter-spacing: .02em; text-transform: none; font-size: 12px; }
+.dates-reveal-intro h2 { font-size: clamp(26px, 5vw, 36px); font-weight: 600; }
+.dates-eyebrow { letter-spacing: .06em; color: var(--muted); }
+.dates-card-back img { margin: 0; }
+.dates-expanded-photo h2 { font-weight: 600; }
+.dates-expanded-content > h3, .dates-schedule h3 { font-size: 22px; font-weight: 500; }
+.dates-dialog h2 { font-size: 24px; font-weight: 600; }
+.dates-dialog { --date-muted: var(--muted); }
+.dates-photo-upload small:empty { display: none; }
+@media (max-width: 650px) {
+  .dates-header { padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: 16px; }
+  .dates-intro { padding-top: 28px; }
+  .dates-section-heading { flex-direction: row; align-items: center; gap: 12px; }
+  .dates-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dates-select-card h3 { font-size: 16px; }
+  .dates-wordmark { font-size: 12px; }
+}
+
+/* Keep app navigation and planner navigation separate and visible. */
+.map-content { display: contents; }
+.map-content[hidden] { display: none; }
+.date-planner { --dates-header-height: calc(64px + env(safe-area-inset-top)); padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.dates-header { position: sticky; top: 0; z-index: 3; height: var(--dates-header-height); box-sizing: border-box; padding: env(safe-area-inset-top) 5vw 0; background: var(--paper-strong); }
+.dates-tabs { position: sticky; top: var(--dates-header-height); z-index: 3; display: flex; justify-content: center; gap: 0; margin: 0 0 24px; padding: 6px 20px; background: var(--paper-strong); border-bottom: 1px solid var(--border); }
+.dates-tabs button { flex: 1; max-width: 220px; min-height: 44px; padding: 12px; border-radius: 10px; border: 0; }
+.dates-tabs button[aria-current] { color: var(--accent-deep); background: var(--paper-soft); }
+.dates-body { padding-bottom: 24px; }
+.dates-reveal { position: relative; inset: auto; z-index: 1; padding: 0 5vw 32px; overflow: visible; }
+.dates-compose-bar { bottom: 0; }
+.dates-library-card a, .dates-facts a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+.planner-main-nav.mobile-panel-controls { position: fixed; z-index: 45; left: 50%; right: auto; transform: translateX(-50%); bottom: max(16px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: center; width: calc(100% - 32px); max-width: 520px; height: 56px; border: 1px solid var(--border); border-radius: 999px; background: var(--paper-strong); box-shadow: var(--shadow); }
+.planner-main-nav .mobile-toggle { position: relative; display: grid; place-items: center; height: 48px; min-width: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+.planner-main-nav .mobile-toggle.is-active { background: var(--accent-strong); color: white; width: 48px; height: 48px; justify-self: center; }
+.planner-main-nav .mobile-toggle-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.planner-main-nav .mobile-toggle:focus-visible, .dates-alert-settings summary:focus-visible, .dates-library-card a:focus-visible, .dates-facts a:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+
+/* Match the map's floating header and the memory import preview card. */
+.date-planner { --dates-header-height: 64px; }
+.dates-header {
+  top: max(12px, env(safe-area-inset-top));
+  width: calc(100% - 32px);
+  max-width: 1120px;
+  height: var(--dates-header-height);
+  margin: 0 auto 12px;
+  padding: 9px 14px;
+  border: 1px solid rgba(107, 71, 86, .2);
+  border-radius: 15px;
+  background: rgba(255, 252, 253, .94);
+  box-shadow: 0 12px 32px rgba(64, 34, 48, .12);
+  backdrop-filter: blur(18px);
+}
+.dates-back { min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--paper-strong); color: var(--accent-deep); font-weight: 700; }
+.dates-header-title { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.dates-header-title strong { color: var(--accent-strong); font-size: 18px; letter-spacing: -.035em; }
+.dates-header-title span { color: var(--muted); font-size: 13px; font-weight: 700; }
+.dates-person { border-radius: 999px; padding: 8px 12px; background: var(--paper-soft); color: var(--accent-deep); font-weight: 700; }
+.dates-tabs { top: calc(max(12px, env(safe-area-inset-top)) + var(--dates-header-height) + 12px); }
+.dates-photo-upload { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; margin: 0 0 20px; padding: 12px; border: 1px solid var(--border); border-radius: 16px; background: var(--paper-soft); text-align: left; }
+.dates-calendar-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.dates-calendar-actions a { display: inline-flex; align-items: center; text-decoration: none; }
+.dates-proposal-group { margin: 24px 0; }
+.dates-proposal-group h2 { margin: 0 0 12px; font-size: 17px; font-weight: 600; color: var(--ink); }
+.dates-completed-group { margin: 28px 0; border-top: 1px solid var(--border); padding-top: 18px; }
+.dates-completed-group summary { cursor: pointer; color: var(--accent-deep); font-size: 16px; font-weight: 700; padding: 12px 0; }
+.dates-completed-group summary span { margin-left: 6px; color: var(--muted); font-size: 13px; }
+.dates-completed-group .dates-proposals { margin-top: 12px; }
+.dates-complete-button { display: block; margin-top: 14px; }
+.dates-photo-preview { display: grid; place-items: center; width: 150px; height: 150px; overflow: hidden; border-radius: 12px; background: #ead4dc; color: var(--accent-strong); }
+.dates-photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+.dates-photo-preview span { font-size: 48px; }
+.dates-photo-upload-content { display: grid; justify-items: start; gap: 8px; min-width: 0; }
+.dates-photo-upload-content strong { color: var(--ink); font-size: 15px; }
+.dates-photo-upload-content p { margin: 0; color: var(--muted); font-size: 13px; }
+.dates-photo-upload-content small { color: var(--muted); font-size: 11px; }
+.dates-photo-upload .dates-photo-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.dates-photo-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.dates-photo-source { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 48px; padding: 8px; border: 1px solid var(--border); border-radius: 11px; background: var(--paper-strong); color: var(--accent-deep); font-size: 12px; font-weight: 700; text-align: center; cursor: pointer; }
+.dates-photo-source svg { flex: none; width: 19px; height: 19px; }
+.dates-photo-source:hover { border-color: var(--accent-strong); }
+.dates-photo-source:disabled { opacity: .55; cursor: wait; }
+.dates-image-search { margin: -8px 0 20px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--paper-soft); }
+.dates-image-url-import { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.dates-image-url-import .dates-field { min-width: 0; margin: 0; }
+.dates-image-url-import .dates-secondary { min-height: 43px; }
+.dates-image-search-divider { margin: 16px 0 12px; color: var(--muted); font-size: 12px; text-align: center; }
+.dates-image-search .dates-field { margin: 0 0 10px; }
+.dates-image-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.dates-image-result { min-width: 0; }
+.dates-image-result button { display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--paper); }
+.dates-image-result img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.dates-image-result a, .dates-image-credit { color: var(--muted); font-size: 11px; line-height: 1.4; }
+.dates-image-result a { display: block; margin-top: 4px; overflow-wrap: anywhere; }
+.dates-image-credit { margin: 4px 18px 8px; }
+.dates-expanded-content .dates-image-credit { margin: 12px 0; }
+.dates-image-credit a { color: var(--accent-deep); }
+@media (max-width: 650px) {
+  .dates-header { padding: 9px 12px; }
+  .dates-header-title { gap: 5px; flex-direction: column; align-items: flex-start; }
+  .dates-header-title strong { font-size: 16px; }
+  .dates-header-title span { font-size: 11px; }
+  .dates-photo-upload { grid-template-columns: 105px minmax(0, 1fr); gap: 12px; }
+  .dates-photo-preview { width: 105px; height: 125px; }
+  .dates-photo-options { grid-template-columns: 1fr; }
+  .dates-image-url-import { grid-template-columns: 1fr; }
+  .dates-image-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,64 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #17211f;
+  background: #dbe5e1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  box-sizing: border-box;
+  /* Allow panel scrolling, but keep pinch/double-tap gestures from scaling the UI.
+     Apply to scrollable descendants too, where gesture arbitration can stop. */
+  touch-action: pan-x pan-y;
+}
+
+/* MapLibre handles map dragging and pinch zoom itself, including over markers. */
+.map-canvas .maplibregl-canvas-container,
+.map-canvas .maplibregl-canvas {
+  touch-action: none;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+html,
+body {
+  overflow: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Pointer interactions stay clean; keyboard focus uses the app's accent. */
+:is(button, [role='button'], a):focus:not(:focus-visible) {
+  outline: none;
+}
+
+:is(button, [role='button'], a):focus-visible {
+  outline: 2px solid var(--accent-strong, #d20b76);
+  outline-offset: 3px;
+}
+
+.diagnostics-backdrop { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20, 17, 30, .65); }
+.diagnostics-panel { box-sizing: border-box; width: min(640px, 100%); max-height: 85dvh; overflow: auto; padding: 20px; border-radius: 16px; background: #fff; color: #211c27; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.diagnostics-panel header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.diagnostics-panel h2 { margin: 0; }
+.diagnostics-list { padding-left: 24px; }
+.diagnostics-list li { margin: 14px 0; padding-bottom: 14px; border-bottom: 1px solid #ddd; overflow-wrap: anywhere; }
+.diagnostics-list time { display: block; color: #555; font-size: .8rem; }
+.diagnostics-list p { margin: 6px 0; }
+.diagnostics-list pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .75rem; }
